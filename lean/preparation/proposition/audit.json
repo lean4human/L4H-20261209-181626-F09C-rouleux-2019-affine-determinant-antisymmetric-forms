@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The premise starts at r = d+2. For d = 0, the arities start at two and any alternating constant vanishes over the complex numbers.",
+      "clause": "vanishing",
+      "conclusion": "The conclusion is equality to the zero polynomial. This is the assertion that no nontrivial polynomial of the specified kind exists.",
+      "definitions": "Vector argument permutations act on the Fin r index in Fin r × Fin d. The sign is cast to the complex coefficient field.",
+      "dependencies": "The clause uses MvPolynomial totalDegree, complex coefficients and the fixed permutation action. It needs no affine-span premise.",
+      "hypotheses": "The two premises are alternation and joint total degree at most d. Homogeneous degree-d polynomials satisfy the degree premise.",
+      "nonvacuity": "The admissible arity range is nonempty for every natural d, and the zero polynomial satisfies the premises for all such arities.",
+      "quantifiers": "Every natural dimension d and arity r satisfying r ≥ d+2 is in scope, followed by every polynomial f on the rd complex scalar coordinates.",
+      "scope_and_credit": "Rouleux poses clause (2) for homogeneous degree d. The frozen bounded-degree reading is stronger and is covered by TrureTuring's fixed result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the matrix is empty and its determinant is one. In dimension one its sole entry is the difference of the two scalar arguments.",
+      "clause": "candidate",
+      "conclusion": "The specified determinant is an alternating polynomial with total degree at most d. The candidate properties are stated together.",
+      "definitions": "The matrix rows are coordinates j and its columns k are x_(k+1) minus x_0. The polynomial determinant represents Definition 3.",
+      "dependencies": "Definition 3 fixes the orientation from x_0 to x_k. The Lean clause applies the same alternation and total-degree predicates used elsewhere.",
+      "hypotheses": "The ambient vector space is complex d-space. The determinant's alternation and degree bound are conclusions, with no multilinearity assumption.",
+      "nonvacuity": "Evaluating at the zero base point and the ordered coordinate basis gives determinant one, including the empty determinant convention at d = 0.",
+      "quantifiers": "For every natural dimension d the exhibited determinant has exactly d+1 vector slots. No external polynomial is quantified in this clause.",
+      "scope_and_credit": "Rouleux supplies the determinant in Definition 3. The fixed Lean result checks its candidate properties for the bounded-degree polynomial formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The classification includes dimensions zero and one and allows c = 0. The source's non-degenerate uniqueness reading uses the separate d ≥ 2 restriction.",
+      "clause": "scalar-classification",
+      "conclusion": "The target gives f = cD_d for some complex c. Restricting to non-degenerate f in dimension at least two excludes zero and recovers uniqueness up to scale.",
+      "definitions": "The polynomial ring is indexed by Fin (d+1) × Fin d. Complex scalar action on its polynomials is the operation denoted by cD_d in the manuscript.",
+      "dependencies": "The candidate clause supplies admissibility of D_d. The source uniqueness comparison also uses the separate affine-span condition to distinguish nonzero multiples.",
+      "hypotheses": "Alternation and the total-degree bound are the full premises. Homogeneity and non-degeneracy of f are unnecessary for this stronger classification.",
+      "nonvacuity": "The determinant evaluates to one on the zero point and ordered basis and is itself admissible. Its scalar multiples include genuine nonzero examples.",
+      "quantifiers": "For every natural d and every polynomial f in d+1 complex vector arguments, the hypotheses imply the existence of a complex scalar c for that f.",
+      "scope_and_credit": "Rouleux proposes non-degenerate uniqueness in clause (1), following a planar up-to-scale statement. The archive registers the stronger polynomial classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 2 the remaining points have affine span of dimension zero precisely when they coincide. Dimensions zero and one are excluded from this clause.",
+      "clause": "nondegeneracy",
+      "conclusion": "Vanishing forces affine dimension at most d−2. A containing subspace of dimension exactly d−2 is obtained by extending the direction inside complex d-space.",
+      "definitions": "Fin.cons prepends the first point and eval substitutes the scalar coordinates. The affine dimension is the complex finrank of the direction of affineSpan of the family.",
+      "dependencies": "The clause uses the same determinant polynomial, its evaluation at Fin.cons x_0 x, and affineSpan over the complex field on the range of the fixed family.",
+      "hypotheses": "The premise is vanishing for every first point with the other d points held fixed. The guard d ≥ 2 gives the intended nonnegative dimension threshold.",
+      "nonvacuity": "Families with all remaining points equal exhibit the vanishing premise. There are also affinely independent families of d points with affine dimension d−1.",
+      "quantifiers": "For every natural d ≥ 2 and every fixed family of d points, the premise quantifies over every choice of first point x_0 before the dimension conclusion.",
+      "scope_and_credit": "The implication comes from Rouleux's definition before clause (1). TrureTuring proves it for the evaluated determinant in the registered dimensions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf434b0ca6b341b55a29e98fd8934635617fd2c835dabd62f1846c3a3518d479",
+  "repository": "lean4human/L4H-20261209-181626-F09C-rouleux-2019-affine-determinant-antisymmetric-forms",
+  "reviewer_operation": "site-review-WOzlHX_ZgHEd2kKGplBKhI4NWUYWzMFJV0NxwrjVVeU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four audited obligations account for every claim in the frozen statement and both algebraic clauses of §3. Definition 3 fixes the determinant and the surrounding text fixes homogeneity, scale and non-degeneracy. The frozen statement explicitly uses the archived bounded-total-degree polynomial reading, which covers homogeneous degree d. Over the complex field and for d ≥ 2, the affine-span bound is equivalent to the existence of the containing subspace in the paper. The neighbouring higher-dimensional collapse conjecture asks for a separate construction.",
+  "source_digest": "a537de84baf56a4cdada7d03520f43e8273e2ad1930ce500a20d985dd19edf9e",
+  "target_id": "proposition"
+}

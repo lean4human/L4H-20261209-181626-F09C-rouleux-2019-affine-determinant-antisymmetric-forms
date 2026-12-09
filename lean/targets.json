@@ -24,6 +24,30 @@
           "value": "这两款说明，在 $d+1$ 个向量自变量下，仿射行列式是相差标量因子的唯一选择。在相同次数上界下，再增加一个向量自变量，交替多项式必为零。这个行列式是原文构造仿射 Slater 行列式的代数基础。"
         }
       },
+      "review": {
+        "boundary_cases": "The first three Lean conjuncts include d = 0 and d = 1. Dimension zero uses the empty determinant. The non-degeneracy bound starts at d = 2 and the vanishing arities start at d+2.",
+        "correspondence": {
+          "conclusion": "The determinant is alternating with degree at most d, generates the scalar classification for d+1 arguments, and satisfies affine non-degeneracy for d ≥ 2. All alternating polynomials in more arguments vanish within the degree bound.",
+          "correspondence": "The frozen Lean order is vanishing, determinant admissibility, scalar classification and determinant non-degeneracy. These cover the manuscript's two numbered items and the explicit polynomial and affine-span definitions.",
+          "definitions": "Use complex coordinate polynomials, permutations of whole vector arguments with fixed coordinate positions, and the determinant of the d columns x_k−x_0.",
+          "hypotheses": "The frozen reading bounds joint total degree by d, including the source's homogeneous degree-d case. Its non-degeneracy assertion has the explicit dimension guard d ≥ 2.",
+          "reviewer": "site-review-WOzlHX_ZgHEd2kKGplBKhI4NWUYWzMFJV0NxwrjVVeU",
+          "scope": "This is the archived complex coordinate-polynomial reading of the paper's two algebraic clauses. The immediately following conjecture about a higher-dimensional collapse map is a separate question.",
+          "source_statement": "Rouleux, arXiv:1910.04790v1, PDF p. 5, §3, Definition 3 and conjectural clauses (1) and (2), together with the definition of non-degeneracy and the preceding up-to-scale planar case."
+        },
+        "dependencies": "The frozen Target imports Mathlib and defines its own permutation action, polynomial determinant and affine-span dimension predicate. The companion Solution cites the fixed TrureTuring declaration.",
+        "domains": "Dimensions and arities are natural numbers. The coefficient field and point coordinates are complex. The ring uses Fin r × Fin d and joint total degree across every scalar coordinate.",
+        "evidence": {
+          "audit_sha256": "af21ceb717d71c32959c2f62bc8fe03026cb2f84807d9a11daf7a84c7a6879b2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf434b0ca6b341b55a29e98fd8934635617fd2c835dabd62f1846c3a3518d479"
+        },
+        "nonvacuity": "The affine determinant evaluates to one at the zero point and ordered coordinate basis. The dimension implication admits coincident families and distinguishes affinely independent families.",
+        "preparer": "site-publication-435d497e6c8ddd806a08813ec64a3f8db7254aba",
+        "reviewer": "site-review-WOzlHX_ZgHEd2kKGplBKhI4NWUYWzMFJV0NxwrjVVeU",
+        "source_sha256": "a537de84baf56a4cdada7d03520f43e8273e2ad1930ce500a20d985dd19edf9e",
+        "target_digest": "67857f07ebdfc027f0f698275b0b32086dbbdfe3fee0617aa87ca39d4bc4d8ab"
+      },
       "source": {
         "authors": [
           "M. Rouleux"
@@ -34,7 +58,7 @@
         "revision": "435d497e6c8ddd806a08813ec64a3f8db7254aba",
         "sha256": "a537de84baf56a4cdada7d03520f43e8273e2ad1930ce500a20d985dd19edf9e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "67857f07ebdfc027f0f698275b0b32086dbbdfe3fee0617aa87ca39d4bc4d8ab"
     }
   }
