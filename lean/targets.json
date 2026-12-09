@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181626-F09C-rouleux-2019-affine-determinant-antisymmetric-forms",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d,r\\in\\mathbb{N}$. Regard $x_0,\\ldots,x_{r-1}\\in\\mathbb{C}^d$ as vector arguments of a complex polynomial $f$ in their $rd$ coordinates. Call $f$ alternating if permuting the vector arguments by $\\sigma$ multiplies $f$ by $\\operatorname{sgn}(\\sigma)$. For $r=d+1$, define the affine determinant\n$$\nD_d(x_0,\\ldots,x_d)=\\det(x_1-x_0,\\ldots,x_d-x_0).\n$$\n\nProve the following polynomial formulation of Rouleux’s two clauses.\n\n1. In $d+1$ vector arguments, $D_d$ is alternating and has total degree at most $d$. Every alternating polynomial of total degree at most $d$ in those arguments is $cD_d$ for some $c\\in\\mathbb{C}$. For $d\\ge 2$, $D_d$ is non-degenerate in Rouleux’s sense. For every fixed family $x_1,\\ldots,x_d\\in\\mathbb{C}^d$, if $D_d(x_0,x_1,\\ldots,x_d)=0$ for all $x_0\\in\\mathbb{C}^d$, the complex affine span of $x_1,\\ldots,x_d$ has dimension at most $d-2$.\n2. For $r\\ge d+2$, every alternating polynomial in $r$ vector arguments of total degree at most $d$ is zero.",
+          "title": "Rouleux’s affine-determinant conjecture for alternating polynomials",
+          "value": "The two clauses explain why the affine determinant is forced up to scale for $d+1$ vector arguments and why adding another argument gives no nonzero alternating polynomial at the same degree bound. The determinant is the algebraic input to the paper’s affine Slater determinant."
+        },
+        "zh": {
+          "statement": "设 $d,r\\in\\mathbb{N}$。把 $x_0,\\ldots,x_{r-1}\\in\\mathbb{C}^d$ 作为复系数多项式 $f$ 的向量自变量，$f$ 共有 $rd$ 个坐标变量。若按置换 $\\sigma$ 重排向量自变量会使 $f$ 乘以 $\\operatorname{sgn}(\\sigma)$，则称 $f$ 为交替多项式。当 $r=d+1$ 时，定义仿射行列式\n$$\nD_d(x_0,\\ldots,x_d)=\\det(x_1-x_0,\\ldots,x_d-x_0).\n$$\n\n证明 Rouleux 猜想两款的下述多项式表述。\n\n1. 对于 $d+1$ 个向量自变量，$D_d$ 是总次数至多为 $d$ 的交替多项式。以这些向量为自变量、总次数至多为 $d$ 的任一交替多项式都等于某个 $cD_d$，其中 $c\\in\\mathbb{C}$。对于 $d\\ge 2$，$D_d$ 在 Rouleux 的意义下非退化，即任意固定 $x_1,\\ldots,x_d\\in\\mathbb{C}^d$，若对所有 $x_0\\in\\mathbb{C}^d$ 都有 $D_d(x_0,x_1,\\ldots,x_d)=0$，则 $x_1,\\ldots,x_d$ 的复仿射张成空间的维数至多为 $d-2$。\n2. 当 $r\\ge d+2$ 时，以这 $r$ 个向量为自变量、总次数至多为 $d$ 的任一交替多项式都为零。",
+          "title": "Rouleux 的交替多项式仿射行列式猜想",
+          "value": "这两款说明，在 $d+1$ 个向量自变量下，仿射行列式是相差标量因子的唯一选择。在相同次数上界下，再增加一个向量自变量，交替多项式必为零。这个行列式是原文构造仿射 Slater 行列式的代数基础。"
+        }
+      },
+      "source": {
+        "authors": [
+          "M. Rouleux"
+        ],
+        "locator": "PDF p. 5, §3, “Affine antisymmetric forms in higher dimensions or of lower degree,” Definition 3 and the two numbered clauses in the paragraph beginning “Let us say that ω is non-degenerate”.",
+        "path": "README.md",
+        "prior_credit": "M. Rouleux introduced the affine determinant in Definition 3 and states the two general clauses as conjectures in arXiv:1910.04790v1. The preceding sentence records the three-argument uniqueness case over the complex plane up to a factor.",
+        "revision": "435d497e6c8ddd806a08813ec64a3f8db7254aba",
+        "sha256": "a537de84baf56a4cdada7d03520f43e8273e2ad1930ce500a20d985dd19edf9e"
+      },
+      "state": "preparing",
+      "target_digest": "67857f07ebdfc027f0f698275b0b32086dbbdfe3fee0617aa87ca39d4bc4d8ab"
+    }
+  }
 }
