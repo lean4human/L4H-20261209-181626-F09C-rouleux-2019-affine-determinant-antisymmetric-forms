@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "2. For $r\\ge d+2$, every alternating polynomial in $r$ vector arguments of total degree at most $d$ is zero.",
+      "id": "vanishing",
+      "lean_fragment": "  (∀ d r, d + 2 ≤ r → ∀ f : MvPolynomial (Fin r × Fin d) ℂ,\n    RouleuxAffineDeterminant.IsAlternating f → f.totalDegree ≤ d → f = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $d+1$ vector arguments, $D_d$ is alternating and has total degree at most $d$.",
+      "id": "candidate",
+      "lean_fragment": "  (∀ d, RouleuxAffineDeterminant.IsAlternating (RouleuxAffineDeterminant.affineDet d) ∧\n    (RouleuxAffineDeterminant.affineDet d).totalDegree ≤ d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every alternating polynomial of total degree at most $d$ in those arguments is $cD_d$ for some $c\\in\\mathbb{C}$.",
+      "id": "scalar-classification",
+      "lean_fragment": "  (∀ d (f : MvPolynomial (Fin (d + 1) × Fin d) ℂ),\n    RouleuxAffineDeterminant.IsAlternating f → f.totalDegree ≤ d →\n      ∃ c : ℂ, f = c • RouleuxAffineDeterminant.affineDet d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $d\\ge 2$, $D_d$ is non-degenerate in Rouleux’s sense. For every fixed family $x_1,\\ldots,x_d\\in\\mathbb{C}^d$, if $D_d(x_0,x_1,\\ldots,x_d)=0$ for all $x_0\\in\\mathbb{C}^d$, the complex affine span of $x_1,\\ldots,x_d$ has dimension at most $d-2$.",
+      "id": "nondegeneracy",
+      "lean_fragment": "  (∀ d, 2 ≤ d →\n    RouleuxAffineDeterminant.IsNondegenerate d\n      (fun y => eval (fun p => y p.1 p.2) (RouleuxAffineDeterminant.affineDet d)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-435d497e6c8ddd806a08813ec64a3f8db7254aba",
+  "reading": {
+    "en": {
+      "contribution": "The registered formulation classifies bounded-total-degree complex coordinate polynomials as scalar affine determinants in d+1 arguments and as zero in more arguments. It also records alternation, the degree bound and the geometric non-degeneracy of the determinant.",
+      "credit": "M. Rouleux gave Definition 3, stated the two conjectural clauses and recorded the planar up-to-scale case in arXiv:1910.04790v1. TrureTuring supplies a later Lean proof of the registered polynomial formulation.",
+      "motivation": "Rouleux uses the affine determinant to represent alternating dependence on d+1 vector arguments and to define affine Slater determinants. The two clauses identify what alternation permits at the paper's degree threshold.",
+      "statement": "Let $d,r\\in\\mathbb{N}$. Regard $x_0,\\ldots,x_{r-1}\\in\\mathbb{C}^d$ as vector arguments of a complex polynomial $f$ in their $rd$ coordinates. Call $f$ alternating if permuting the vector arguments by $\\sigma$ multiplies $f$ by $\\operatorname{sgn}(\\sigma)$. For $r=d+1$, define the affine determinant\n$$\nD_d(x_0,\\ldots,x_d)=\\det(x_1-x_0,\\ldots,x_d-x_0).\n$$\n\nProve the following polynomial formulation of Rouleux’s two clauses.\n\n1. In $d+1$ vector arguments, $D_d$ is alternating and has total degree at most $d$. Every alternating polynomial of total degree at most $d$ in those arguments is $cD_d$ for some $c\\in\\mathbb{C}$. For $d\\ge 2$, $D_d$ is non-degenerate in Rouleux’s sense. For every fixed family $x_1,\\ldots,x_d\\in\\mathbb{C}^d$, if $D_d(x_0,x_1,\\ldots,x_d)=0$ for all $x_0\\in\\mathbb{C}^d$, the complex affine span of $x_1,\\ldots,x_d$ has dimension at most $d-2$.\n2. For $r\\ge d+2$, every alternating polynomial in $r$ vector arguments of total degree at most $d$ is zero.",
+      "title": "Rouleux’s affine-determinant conjecture for alternating polynomials"
+    },
+    "zh": {
+      "contribution": "冻结命题将有界总次数的复坐标交替多项式分为两种情形。在 d+1 个向量自变量下，它们都是仿射行列式的标量倍数。自变量更多时，它们恒为零。命题还给出该行列式的交替性、次数上界和几何非退化性。",
+      "credit": "M. Rouleux 在 arXiv:1910.04790v1 给出定义 3、平面情形的相差标量倍数结论以及两款一般猜想。TrureTuring 后来给出登记的有界次数多项式表述的 Lean 证明。",
+      "motivation": "Rouleux 用仿射行列式描述 d+1 个向量自变量的交替依赖，并在第 4 节据此定义仿射 Slater 行列式。两款猜想考察给定次数上界下交替性施加的限制。",
+      "statement": "设 $d,r\\in\\mathbb{N}$。把 $x_0,\\ldots,x_{r-1}\\in\\mathbb{C}^d$ 作为复系数多项式 $f$ 的向量自变量，$f$ 共有 $rd$ 个坐标变量。若按置换 $\\sigma$ 重排向量自变量会使 $f$ 乘以 $\\operatorname{sgn}(\\sigma)$，则称 $f$ 为交替多项式。当 $r=d+1$ 时，定义仿射行列式\n$$\nD_d(x_0,\\ldots,x_d)=\\det(x_1-x_0,\\ldots,x_d-x_0).\n$$\n\n证明 Rouleux 猜想两款的下述多项式表述。\n\n1. 对于 $d+1$ 个向量自变量，$D_d$ 是总次数至多为 $d$ 的交替多项式。以这些向量为自变量、总次数至多为 $d$ 的任一交替多项式都等于某个 $cD_d$，其中 $c\\in\\mathbb{C}$。对于 $d\\ge 2$，$D_d$ 在 Rouleux 的意义下非退化，即任意固定 $x_1,\\ldots,x_d\\in\\mathbb{C}^d$，若对所有 $x_0\\in\\mathbb{C}^d$ 都有 $D_d(x_0,x_1,\\ldots,x_d)=0$，则 $x_1,\\ldots,x_d$ 的复仿射张成空间的维数至多为 $d-2$。\n2. 当 $r\\ge d+2$ 时，以这 $r$ 个向量为自变量、总次数至多为 $d$ 的任一交替多项式都为零。",
+      "title": "Rouleux 的交替多项式仿射行列式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181626-F09C-rouleux-2019-affine-determinant-antisymmetric-forms",
+  "review_scope": {
+    "boundary_cases": "The first three Lean conjuncts include d = 0 and d = 1. Dimension zero uses the empty determinant. The non-degeneracy bound starts at d = 2 and the vanishing arities start at d+2.",
+    "correspondence": {
+      "conclusion": "The determinant is alternating with degree at most d, generates the scalar classification for d+1 arguments, and satisfies affine non-degeneracy for d ≥ 2. All alternating polynomials in more arguments vanish within the degree bound.",
+      "correspondence": "The frozen Lean order is vanishing, determinant admissibility, scalar classification and determinant non-degeneracy. These cover the manuscript's two numbered items and the explicit polynomial and affine-span definitions.",
+      "definitions": "Use complex coordinate polynomials, permutations of whole vector arguments with fixed coordinate positions, and the determinant of the d columns x_k−x_0.",
+      "hypotheses": "The frozen reading bounds joint total degree by d, including the source's homogeneous degree-d case. Its non-degeneracy assertion has the explicit dimension guard d ≥ 2.",
+      "reviewer": "site-review-WOzlHX_ZgHEd2kKGplBKhI4NWUYWzMFJV0NxwrjVVeU",
+      "scope": "This is the archived complex coordinate-polynomial reading of the paper's two algebraic clauses. The immediately following conjecture about a higher-dimensional collapse map is a separate question.",
+      "source_statement": "Rouleux, arXiv:1910.04790v1, PDF p. 5, §3, Definition 3 and conjectural clauses (1) and (2), together with the definition of non-degeneracy and the preceding up-to-scale planar case."
+    },
+    "dependencies": "The frozen Target imports Mathlib and defines its own permutation action, polynomial determinant and affine-span dimension predicate. The companion Solution cites the fixed TrureTuring declaration.",
+    "domains": "Dimensions and arities are natural numbers. The coefficient field and point coordinates are complex. The ring uses Fin r × Fin d and joint total degree across every scalar coordinate.",
+    "nonvacuity": "The affine determinant evaluates to one at the zero point and ordered coordinate basis. The dimension implication admits coincident families and distinguishes affinely independent families.",
+    "preparer": "site-publication-435d497e6c8ddd806a08813ec64a3f8db7254aba",
+    "reviewer": "site-review-WOzlHX_ZgHEd2kKGplBKhI4NWUYWzMFJV0NxwrjVVeU",
+    "source_sha256": "a537de84baf56a4cdada7d03520f43e8273e2ad1930ce500a20d985dd19edf9e",
+    "target_digest": "67857f07ebdfc027f0f698275b0b32086dbbdfe3fee0617aa87ca39d4bc4d8ab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "M. Rouleux"
+    ],
+    "locator": "PDF p. 5, §3, “Affine antisymmetric forms in higher dimensions or of lower degree,” Definition 3 and the two numbered clauses in the paragraph beginning “Let us say that ω is non-degenerate”.",
+    "path": "README.md",
+    "prior_credit": "M. Rouleux introduced the affine determinant in Definition 3 and states the two general clauses as conjectures in arXiv:1910.04790v1. The preceding sentence records the three-argument uniqueness case over the complex plane up to a factor.",
+    "revision": "435d497e6c8ddd806a08813ec64a3f8db7254aba",
+    "sha256": "a537de84baf56a4cdada7d03520f43e8273e2ad1930ce500a20d985dd19edf9e"
+  },
+  "source_digest": "a537de84baf56a4cdada7d03520f43e8273e2ad1930ce500a20d985dd19edf9e",
+  "sources": {
+    "README.md": {
+      "sha256": "a537de84baf56a4cdada7d03520f43e8273e2ad1930ce500a20d985dd19edf9e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MvPolynomial\n\n/-- Alternation under permutations of the vector arguments, with coordinates fixed. -/\ndef RouleuxAffineDeterminant.IsAlternating {r d : ℕ}\n    (f : MvPolynomial (Fin r × Fin d) ℂ) : Prop :=\n  ∀ σ : Equiv.Perm (Fin r),\n    rename (Equiv.prodCongr σ (Equiv.refl _)) f = (((Equiv.Perm.sign σ : ℤ) : ℂ)) • f\n\n/-- The determinant whose columns are the differences from the first vector. -/\nnoncomputable def RouleuxAffineDeterminant.affineDet (d : ℕ) :\n    MvPolynomial (Fin (d + 1) × Fin d) ℂ :=\n  Matrix.det (fun j k : Fin d => X (k.succ, j) - X (0, j))\n\n/-- Vanishing for every first vector bounds the affine dimension of the remaining family. -/\ndef RouleuxAffineDeterminant.IsNondegenerate (d : ℕ)\n    (ω : (Fin (d + 1) → Fin d → ℂ) → ℂ) : Prop :=\n  ∀ x : Fin d → (Fin d → ℂ),\n    (∀ x₀, ω (Fin.cons x₀ x) = 0) →\n      Module.finrank ℂ (affineSpan ℂ (Set.range x)).direction ≤ d - 2\n\n/-- Rouleux's two affine-determinant clauses in the bounded-total-degree polynomial reading. -/\ndef wishpool_target_prop : Prop :=\n  (∀ d r, d + 2 ≤ r → ∀ f : MvPolynomial (Fin r × Fin d) ℂ,\n    RouleuxAffineDeterminant.IsAlternating f → f.totalDegree ≤ d → f = 0) ∧\n  (∀ d, RouleuxAffineDeterminant.IsAlternating (RouleuxAffineDeterminant.affineDet d) ∧\n    (RouleuxAffineDeterminant.affineDet d).totalDegree ≤ d) ∧\n  (∀ d (f : MvPolynomial (Fin (d + 1) × Fin d) ℂ),\n    RouleuxAffineDeterminant.IsAlternating f → f.totalDegree ≤ d →\n      ∃ c : ℂ, f = c • RouleuxAffineDeterminant.affineDet d) ∧\n  (∀ d, 2 ≤ d →\n    RouleuxAffineDeterminant.IsNondegenerate d\n      (fun y => eval (fun p => y p.1 p.2) (RouleuxAffineDeterminant.affineDet d)))\n",
+    "state": "preparing",
+    "target_digest": "67857f07ebdfc027f0f698275b0b32086dbbdfe3fee0617aa87ca39d4bc4d8ab"
+  },
+  "target_id": "proposition"
+}
